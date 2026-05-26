@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Vrek Scraper",
+  "version": "1.0.0",
+  "description": "Ultra-minimalist matte-black scraper & exporter for Discord search results.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.discord.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.discord.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "dashboard.html",
+        "TRANSPARENT.png"
+      ],
+      "matches": [
+        "https://*.discord.com/*"
+      ]
+    }
+  ]
+}

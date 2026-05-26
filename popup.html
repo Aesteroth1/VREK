@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vrek Scraper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-wrapper">
+        <svg class="vrek-logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <!-- Real white paths from your SVG -->
+          <path fill="#FFFFFF" d="M283.202393,251.958618 C288.601654,241.487274 289.715576,230.444153 290.357513,219.316681 C292.896393,175.307983 285.565125,133.430557 263.258484,94.836258 C261.131348,91.155991 258.620758,87.697365 256.672852,83.405327 C257.989532,84.210777 259.513306,84.803596 260.591522,85.853821 C274.959656,99.848869 285.322296,116.671982 293.706024,134.650070 C310.450439,170.556854 317.595337,208.527832 315.933228,248.042191 C314.592163,279.923279 308.297760,310.803284 295.164124,340.080139 C294.512238,341.533295 293.809906,342.963837 292.637421,344.422058 C288.513794,314.178772 280.260834,285.648804 260.122986,260.206757 C271.066467,264.304749 278.205811,261.140778 283.202393,251.958618 Z" />
+          <path fill="#FFFFFF" d="M229.995438,208.738174 C233.226761,216.640381 235.942215,224.370224 239.615341,231.614471 C243.264236,238.810913 247.876404,245.518921 252.360580,252.927582 C251.183533,252.726547 250.347855,252.629761 249.534668,252.437729 C242.068253,250.674652 236.630890,252.907104 232.161636,259.854401 C227.001297,267.875946 225.189987,276.971466 224.296661,286.260254 C220.414963,326.622314 225.573074,365.666504 242.200485,402.834381 C245.849289,410.990662 250.928513,418.504578 255.293640,426.345154 C256.065002,427.730652 256.562317,429.268738 256.695007,430.973633 C242.656494,418.297943 232.276459,403.016754 223.841568,386.436615 C206.353561,352.061066 197.955292,315.475159 197.986664,276.913452 C198.015732,241.174713 204.360413,206.737549 218.853348,173.940948 C219.387497,172.732224 219.921951,171.522293 220.512085,170.340790 C220.634918,170.094818 221.005417,169.972519 220.998245,169.977539 C223.949875,182.703140 226.924530,195.528091 229.995438,208.738174 Z" />
+        </svg>
+      </div>
+      <h1 class="app-title">vrek</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-body">
+      <!-- Status Card -->
+      <div class="status-card" id="statusCard">
+        <div class="status-dot green animate-pulse"></div>
+        <span class="status-text" id="statusText">Checking for Discord Search...</span>
+      </div>
+
+      <!-- Action Panel -->
+      <div class="action-panel">
+        <button id="btnAutoScrape" class="btn primary-btn disabled" disabled>
+          Scrape & Auto-Page
+        </button>
+        <button id="btnScrapePage" class="btn secondary-btn disabled" disabled>
+          Scrape Current Page Only
+        </button>
+      </div>
+
+      <!-- Progress Section (Hidden initially) -->
+      <div id="progressSection" class="progress-section hidden">
+        <div class="progress-info">
+          <span class="progress-label">Pages Scraped:</span>
+          <span id="progressPageCount" class="progress-value">0</span>
+        </div>
+        <div class="progress-info">
+          <span class="progress-label">Messages Collected:</span>
+          <span id="progressMsgCount" class="progress-value">0</span>
+        </div>
+        <div class="progress-bar-container">
+          <div id="progressBar" class="progress-bar animate-infinite"></div>
+        </div>
+        <div class="progress-status" id="progressStatus">Analyzing DOM elements...</div>
+      </div>
+    </main>
+
+    <!-- Footer / Navigation -->
+    <footer class="app-footer">
+      <button id="btnOpenDashboard" class="btn outline-btn hidden">
+        Open Vrek Dashboard
+      </button>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
